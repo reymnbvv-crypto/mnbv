@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mnbv · 專案清單</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.5 "Inter", "Noto Sans TC", system-ui, sans-serif;
+      color: #172b26;
+      background: #f5f8f6;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(66rem, 100%); margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    .masthead { display: flex; align-items: center; gap: 1rem; padding: 1rem 0 1.75rem; }
+    .mark {
+      display: grid; grid-template-columns: repeat(2, .55rem); gap: .25rem;
+      padding: .8rem; border-radius: .8rem; background: #173c33;
+    }
+    .mark i { aspect-ratio: 1; border-radius: .12rem; background: #e9f6ed; }
+    .mark i:last-child { background: #9fce53; }
+    h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -.065em; }
+    .directory { background: white; border: 1px solid #ccd9d3; border-radius: 1rem; overflow: hidden; }
+    .columns, .entry {
+      display: grid; grid-template-columns: 3.4rem minmax(7rem, 1fr) minmax(12rem, 2.5fr) auto;
+      align-items: center; column-gap: 1rem; padding: .6rem clamp(.9rem, 2.5vw, 1.75rem);
+    }
+    .columns { color: #4b6057; background: #e9f1ec; font-size: .875rem; font-weight: 600; }
+    ol { margin: 0; padding: 0; list-style: none; }
+    .entry { min-height: 3.8rem; border-top: 1px solid #e0e8e3; }
+    .entry:focus-within, .entry:hover { background: #f7faf6; }
+    .code { justify-self: start; padding: .13rem .38rem; border-radius: .3rem; background: #edf3ef; color: #405b50; font: .875rem/1.5 var(--mono); }
+    .name { font-weight: 650; font-size: 1.05rem; }
+    .url { color: #4e635a; font: .875rem/1.5 var(--mono); }
+    .name, .url { overflow-wrap: anywhere; }
+    .open {
+      display: inline-grid; place-items: center; min-height: 44px; padding: .4rem 1rem;
+      border: 1px solid #bbd1c3; border-radius: .5rem; background: #f1f7f2;
+      color: #1b4d37; font-weight: 600; text-decoration: none;
+    }
+    .open:hover, .open:active { color: white; background: #24563e; }
+    .open:focus-visible { outline: 3px solid #25633e; outline-offset: 2px; }
+    @media (max-width: 44rem) {
+      .columns { display: none; }
+      .entry {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "code name open" "url url open";
+        gap: .25rem .6rem; padding-block: .85rem;
+      }
+      .entry:first-child { border-top: 0; }
+      .code { grid-area: code; }
+      .name { grid-area: name; }
+      .url { grid-area: url; }
+      .open { grid-area: open; }
+    }
+  </style>
+  <script src="projects.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <h1>mnbv</h1>
+    </header>
+    <section class="directory" aria-label="專案清單">
+      <div class="columns" aria-hidden="true"><span>編號</span><span>專案</span><span>網址</span></div>
+      <ol id="projects" role="list" aria-label="依加入順序排列"></ol>
+      <noscript>請開啟 JavaScript 以顯示專案清單。</noscript>
+    </section>
+  </main>
+  <template id="project">
+    <li class="entry">
+      <span class="code"></span>
+      <span class="name"></span>
+      <span class="url"></span>
+      <a class="open" target="_blank" rel="noopener noreferrer">開啟</a>
+    </li>
+  </template>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const list = document.querySelector("#projects");
+      const template = document.querySelector("#project");
+      projects.forEach((name, index) => {
+        if (name === null) return;
+        const url = new URL(encodeURIComponent(name) + "/", "https://reymnbvv-crypto.github.io/");
+        const row = template.content.cloneNode(true);
+        row.querySelector(".code").textContent = String(index + 1).padStart(3, "0");
+        row.querySelector(".name").textContent = name;
+        row.querySelector(".url").textContent = url.href;
+        const link = row.querySelector(".open");
+        link.href = url.href;
+        link.setAttribute("aria-label", "在新分頁開啟 " + name);
+        list.append(row);
+      });
+    });
+  </script>
+</body>
+</html>
