@@ -12,4 +12,5 @@ const projects = [
   "gana",
   "gemini-hole",
   "mnbv",
+  "railpainter",
 ];
