@@ -67,7 +67,7 @@
     </header>
     <section class="directory" aria-label="專案清單">
       <div class="columns" aria-hidden="true"><span>編號</span><span>專案</span><span>網址</span></div>
-      <ol id="projects" role="list" aria-label="依加入順序排列"></ol>
+      <ol id="projects" role="list" aria-label="依加入時間由新到舊排列"></ol>
       <noscript>請開啟 JavaScript 以顯示專案清單。</noscript>
     </section>
   </main>
@@ -93,7 +93,7 @@
         const link = row.querySelector(".open");
         link.href = url.href;
         link.setAttribute("aria-label", "在新分頁開啟 " + name);
-        list.append(row);
+        list.prepend(row);
       });
     });
   </script>

@@ -9,7 +9,7 @@
 ## 已完成功能
 
 - 收錄首批 12 個專案，從 001 car 到 012 mnbv，依名稱產生 HTTPS 網址。
-- 已加入 013 railpainter。
+- 首頁依加入時間由新到舊排列，目前第一列為 013 railpainter。
 - 窄螢幕將網址移至第二行，保留專案編號及開啟按鈕。
 - 已核對 12 筆資料的編號、大小寫、完整網址與新分頁屬性，並驗證移除後追加仍使用下一號。
 - GitHub Pages 已由 `main` 根目錄成功發布，[首次成功部署](https://github.com/reymnbvv-crypto/mnbv/actions/runs/46863865793)。已核對其他 11 個專案的 Pages 網址與建置狀態。
