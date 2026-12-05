@@ -67,7 +67,7 @@
     </header>
     <section class="directory" aria-label="專案清單">
       <div class="columns" aria-hidden="true"><span>編號</span><span>專案</span><span>網址</span></div>
-      <ol id="projects" role="list" aria-label="依加入時間由新到舊排列"></ol>
+      <ol id="projects" role="list" aria-label="專案連結"></ol>
       <noscript>請開啟 JavaScript 以顯示專案清單。</noscript>
     </section>
   </main>
@@ -85,15 +85,17 @@
       const template = document.querySelector("#project");
       projects.forEach((name, index) => {
         if (name === null) return;
+        const number = index + 1;
         const url = new URL(encodeURIComponent(name) + "/", "https://reymnbvv-crypto.github.io/");
         const row = template.content.cloneNode(true);
-        row.querySelector(".code").textContent = String(index + 1).padStart(3, "0");
+        row.querySelector(".code").textContent = String(number).padStart(3, "0");
         row.querySelector(".name").textContent = name;
         row.querySelector(".url").textContent = url.href;
         const link = row.querySelector(".open");
         link.href = url.href;
         link.setAttribute("aria-label", "在新分頁開啟 " + name);
-        list.prepend(row);
+        const position = initialDisplayPositions[number] ?? 1;
+        list.insertBefore(row, list.children[position - 1] ?? null);
       });
     });
   </script>
