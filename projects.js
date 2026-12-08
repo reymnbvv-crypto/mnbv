@@ -14,7 +14,8 @@ const projects = [
   "mnbv",
   "railpainter",
   "poker",
+  "trackpainter",
 ];
 
 // 以永久編號指定加入當時的顯示位置，之後新增的項目仍排在前面。
-const initialDisplayPositions = { 14: 2 };
+const initialDisplayPositions = { 14: 2, 15: 2 };
