@@ -15,6 +15,7 @@ const projects = [
   "railpainter",
   "poker",
   "trackpainter",
+  "strikesim",
 ];
 
 // 以永久編號指定加入當時的顯示位置，之後新增的項目仍排在前面。
