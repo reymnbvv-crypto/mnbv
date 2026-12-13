@@ -83,9 +83,12 @@
     document.addEventListener("DOMContentLoaded", () => {
       const list = document.querySelector("#projects");
       const template = document.querySelector("#project");
-      projects.forEach((name, index) => {
+      const newNumbers = projects.map((_, index) => index + 1)
+        .filter(number => !displayOrder.includes(number))
+        .reverse();
+      [...newNumbers, ...displayOrder].forEach(number => {
+        const name = projects[number - 1];
         if (name === null) return;
-        const number = index + 1;
         const url = new URL(encodeURIComponent(name) + "/", "https://reymnbvv-crypto.github.io/");
         const row = template.content.cloneNode(true);
         row.querySelector(".code").textContent = String(number).padStart(3, "0");
@@ -94,8 +97,7 @@
         const link = row.querySelector(".open");
         link.href = url.href;
         link.setAttribute("aria-label", "在新分頁開啟 " + name);
-        const position = initialDisplayPositions[number] ?? 1;
-        list.insertBefore(row, list.children[position - 1] ?? null);
+        list.append(row);
       });
     });
   </script>

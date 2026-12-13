@@ -17,7 +17,8 @@ const projects = [
   "trackpainter",
   "strikesim",
   "wargame",
+  "3DStudio",
 ];
 
-// 以永久編號指定加入當時的顯示位置，之後新增的項目仍排在前面。
-const initialDisplayPositions = { 14: 2, 15: 2 };
+// 記錄目前的顯示順序。未列入的新增編號會由大到小顯示在前方。
+const displayOrder = [4, 18, 17, 16, 13, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 3, 2, 1];
