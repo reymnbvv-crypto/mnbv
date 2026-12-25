@@ -18,7 +18,8 @@ const projects = [
   "strikesim",
   "wargame",
   "3DStudio",
+  "WorldBoxMapLab",
 ];
 
 // 記錄目前的顯示順序。未列入的新增編號會由大到小顯示在前方。
-const displayOrder = [4, 18, 17, 16, 13, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 3, 2, 1];
+const displayOrder = [4, 18, 19, 17, 16, 13, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 3, 2, 1];
